@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Story ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Georgia&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --brown: #4e342e; --paper: #fdfaf6; --pink: #ff4d6d; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #120a08; overflow: hidden; font-family: 'Georgia', serif; }
+        .book-container { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+
+        /* COMMON PAGE STYLES */
+        .paper-page {
+            width: 320px; height: 500px; background: var(--paper); border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); padding: 25px; box-sizing: border-box;
+            display: none; flex-direction: column; align-items: center; text-align: center;
+            position: absolute; z-index: 5; overflow-y: auto;
+        }
+
+        /* PAGE 1: COVER */
+        .book-cover {
+            width: 320px; height: 500px; background: var(--brown); border-radius: 5px 20px 20px 5px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8); display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; position: absolute; z-index: 10;
+            transition: all 1.2s cubic-bezier(0.645, 0.045, 0.355, 1); transform-origin: left;
+            border-left: 15px solid #2d1b18; color: var(--gold);
+        }
+        .unlocked { transform: perspective(2000px) rotateY(-110deg); opacity: 0; pointer-events: none; }
+        input { background: rgba(0,0,0,0.4); border: 2px solid var(--gold); padding: 12px; color: var(--gold); text-align: center; border-radius: 8px; width: 180px; margin: 20px 0; outline: none; }
+        .unlock-btn { background: var(--gold); color: #2d1b18; border: none; padding: 12px 30px; border-radius: 30px; font-weight: bold; cursor: pointer; }
+
+        /* PAGE 2-8 ELEMENTS */
+        .rose-cat { width: 150px; border-radius: 15px; margin: 15px 0; animation: float 3s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .gift-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 15px; }
+        .gift-box { background: #fff0f3; height: 100px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; border: 2px dashed var(--pink); transition: 0.3s; }
+        .gift-box.open { background: white; border-style: solid; }
+        .gift-box .reason-text { position: absolute; font-size: 0.7rem; padding: 5px; opacity: 0; transition: 0.5s; font-weight: bold; }
+        .gift-box.open .reason-text { opacity: 1; }
+        .gift-box.open .gift-emoji { opacity: 0; }
+
+        .polaroid-frame { background: white; padding: 10px 10px 20px 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: rotate(-3deg); margin: 10px 0; width: 85%; }
+        .our-photo { width: 100%; height: 150px; object-fit: cover; }
+
+        .kiss-mark { position: absolute; font-size: 2.5rem; animation: kissFade 1.5s ease-out forwards; z-index: 1000; pointer-events: none; }
+        @keyframes kissFade { 0% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+
+        .next-link { margin-top: auto; color: #d63384; cursor: pointer; font-style: italic; font-size: 0.9rem; border-bottom: 1px solid #d63384; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .heart-rain { position: fixed; color: var(--pink); pointer-events: none; animation: floatUp 3s linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="book-container" id="kissOverlay">
+        <div class="book-cover" id="cover">
+            <div style="font-size: 4rem;">🔒</div>
+            <p style="letter-spacing: 2px; font-size: 0.7rem;">PRIVATE JOURNAL</p>
+            <input type="text" id="password" placeholder="12.7.2025">
+            <button class="unlock-btn" onclick="openBook()">UNLOCK</button>
+        </div>
+
+        <div class="paper-page" id="page2">
+            <p>As you know today is valentine's day 🌝</p>
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--pink);">Can you be my valentine?</h2>
+            <img src="https://i.postimg.cc/nzvmrpbC/images-(3).jpg" class="rose-cat">
+            <div style="display: flex; gap: 15px;">
+                <button class="unlock-btn" style="background: var(--pink); color: white;" onclick="goToPage3()">YES! ❤️</button>
+                <button id="noBtn" onmouseover="moveNo()" style="border: none; background: #999; color: white; border-radius: 20px; padding: 10px 20px; cursor: pointer;">No</button>
+            </div>
+        </div>
+
+        <div class="paper-page" id="page3">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--pink);">Thank you for choosing me ❤️</h2>
+            <img src="https://media.giphy.com/media/G6N0pDDgCzNmg/giphy.gif" style="width: 200px; border-radius: 15px; margin: 20px 0;">
+            <p style="font-style: italic;">You've made me the happiest person today.</p>
+            <div class="next-link" onclick="goToPage(3, 4)">Read my letter ➔</div>
+        </div>
+
+        <div class="paper-page" id="page4" style="text-align: left;">
+            <h3 style="font-family: 'Dancing Script', cursive; color: var(--pink); margin: 0;">To My Valentine,</h3>
+            <p style="font-size: 0.9rem; line-height: 1.4;">Babeyyy 🙈 thank youu for being so beautiful and an understanding person. Thank you for choosing me even in the worst situation. You are the one who showed me what true love is. I am sooo much happy that you are mine babe love uuuuu ummmmaaah 💋💋💋💋💋💋💋 <br><br><b>Nteh chakkara muthaahn 🙃</b></p>
+            <div class="next-link" onclick="goToPage(4, 5)">Why I Love You ➔</div>
+        </div>
+
+        <div class="paper-page" id="page5">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--pink);">Reasons I Love You...</h2>
+            <div class="gift-grid">
+                <div class="gift-box" onclick="openGift(this)"><span class="gift-emoji">🎁</span><span class="reason-text">You are my everything babe I see our future in you 💋</span></div>
+                <div class="gift-box" onclick="openGift(this)"><span class="gift-emoji">🎁</span><span class="reason-text">Ninkariyoo mutheyy enikk ninneh nth ishtaann 😚</span></div>
+                <div class="gift-box" onclick="openGift(this)"><span class="gift-emoji">🎁</span><span class="reason-text">Babee sorry for every mistake I've made kunjaaah 🙂</span></div>
+                <div class="gift-box" onclick="openGift(this)"><span class="gift-emoji">🎁</span><span class="reason-text">I can't even express how happy I am, you understand me 🙃</span></div>
+            </div>
+            <div class="next-link" id="giftNext" style="display: none;" onclick="goToPage(5, 6)">A Surprise for you ➔</div>
+        </div>
+
+        <div class="paper-page" id="page6">
+            <h2 style="font-family: 'Dancing Script', cursive;">One last gift...</h2>
+            <div id="bigGift" onclick="revealCatKiss()" style="font-size: 5rem; cursor: pointer;">🎁</div>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHV4amZ4bnZ4bnZ4bnZ4bnZ4bnZ4bnZ4bnZ4bnZ4bnZ4bnZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJbxBmyfCg/giphy.gif" id="kissCat" style="width: 180px; border-radius: 15px; display: none;">
+            <div class="next-link" id="catNext" style="display: none;" onclick="goToPage(6, 7)">Our Moment ➔</div>
+        </div>
+
+        <div class="paper-page" id="page7">
+            <div class="polaroid-frame">
+                <img src="https://i.postimg.cc/brDKkCgV/IMG-20251109-192749-690.jpg" class="our-photo">
+                <p style="font-family: 'Dancing Script', cursive; margin: 5px 0;">12.07.2025 ❤️</p>
+            </div>
+            <p style="font-size: 0.6rem; letter-spacing: 1px;">DAYS UNTIL OUR ANNIVERSARY</p>
+            <div id="timer" style="font-weight: bold; color: var(--pink);">00d 00h 00m</div>
+            <div class="next-link" onclick="goToPage(7, 8)">Final words ➔</div>
+        </div>
+
+        <div class="paper-page" id="page8" style="background: var(--brown); color: var(--gold);">
+            <div style="margin-top: 40px; line-height: 1.6; padding: 10px; border: 1px solid var(--gold); border-radius: 10px;">
+                <p style="font-size: 0.9rem;">"This is our first valentine's day my love 😽❤️ I am so glad to have you in my life. You are the most precious person in my life. Whatever happens I will be with you 💋💋💋 and sorry babe for hurting you 🙂"</p>
+            </div>
+            <h2 style="font-family: 'Dancing Script', cursive; margin-top: 40px;">Our journey will be continued...</h2>
+            <button class="unlock-btn" style="margin-top: 30px; background: transparent; border: 1px solid var(--gold); color: var(--gold);" onclick="location.reload()">Close & Lock</button>
+        </div>
+    </div>
+
+    <script>
+        function openBook() {
+            if (document.getElementById('password').value === "12.7.2025") {
+                document.getElementById('cover').classList.add('unlocked');
+                document.getElementById('page2').style.display = 'flex';
+            } else { alert("Hint: 12.7.2025"); }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 40) + 'px';
+        }
+
+        function goToPage(curr, next) {
+            document.getElementById('page' + curr).style.display = 'none';
+            document.getElementById('page' + next).style.display = 'flex';
+            if(next === 7) startCountdown();
+        }
+
+        function goToPage3() {
+            goToPage(2, 3);
+            setInterval(createHeart, 400);
+        }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart-rain'; h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 3000);
+        }
+
+        let gifts = 0;
+        function openGift(el) {
+            if(!el.classList.contains('open')) {
+                el.classList.add('open'); gifts++;
+                if(gifts === 4) document.getElementById('giftNext').style.display = 'block';
+            }
+        }
+
+        function revealCatKiss() {
+            document.getElementById('bigGift').style.display = 'none';
+            document.getElementById('kissCat').style.display = 'block';
+            for(let i=0; i<15; i++) setTimeout(createKiss, i*200);
+            setTimeout(() => { document.getElementById('catNext').style.display = 'block'; }, 3000);
+        }
+
+        function createKiss() {
+            const k = document.createElement('div');
+            k.className = 'kiss-mark'; k.innerHTML = '💋';
+            k.style.left = Math.random() * 80 + 10 + '%';
+            k.style.top = Math.random() * 80 + 10 + '%';
+            document.getElementById('kissOverlay').appendChild(k);
+            setTimeout(() => k.remove(), 1500);
+        }
+
+        function startCountdown() {
+            const target = new Date("July 12, 2026 00:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const d = target - now;
+                const days = Math.floor(d / (1000 * 60 * 60 * 24));
+                const hrs = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('timer').innerHTML = days + "d " + hrs + "h " + mins + "m";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
